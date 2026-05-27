@@ -1,13 +1,25 @@
-from repository.plataforma import Plataforma
-from ui.menu import MenuPrincipal
+from repositories.midia_repository import MidiaRepository
+from services.plataforma_service import PlataformaService
+from ui.menu import executar_menu
 
-# Ponto de partida do programa que inicializa a infraestrutura das camadas
+from models.video import Video
+from models.podcast import Podcast
+from models.texto_narrado import TextoNarrado
+
 if __name__ == "__main__":
-    # Inicializa o repositório
-    plataforma_dados = Plataforma("Ufam Play")
+    # Inicializacao das camadas
+    repo = MidiaRepository()
+    service = PlataformaService(repo)
     
-    # Inicializa a interface injetando o repositório nela
-    interface_usuario = MenuPrincipal(plataforma_dados)
+    # Criacao obrigatoria pedida no enunciado de testes iniciais
+    vid = Video("Aula de Engenharia de Software", 45, "1080p")
+    pod = Podcast("DevTalks UFAM", 60, "Prof. Alternei")
+    txt = TextoNarrado("Capitulo 3 - Encapsulamento", 15, "PT-BR")
     
-    # Dá partida no loop do menu interativo
-    interface_usuario.iniciar()
+    # Adicionando a plataforma
+    service.adicionar_midia(vid)
+    service.adicionar_midia(pod)
+    service.adicionar_midia(txt)
+    
+    # Inicializando o sistema na camada de UI
+    executar_menu(service)
